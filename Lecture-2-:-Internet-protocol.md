@@ -77,3 +77,4 @@ data = client[0].recv(4096) <- amount of bytes you are willing to accept
 
 print(data.decode("utf-8");
 
+look into working with files (like JSON).
