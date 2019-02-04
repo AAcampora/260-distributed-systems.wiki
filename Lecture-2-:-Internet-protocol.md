@@ -30,9 +30,50 @@ it sends all the packets together, but doesn't send them in order.
 You use TCP if you want to make sure that the data turns up.
 -FTP , http , HTTPS
 You use the UDP if you want to make sure that the application has a better performance.
--skype 
+-skype, netflix, 
 
 
-UDP was used a lot by old multiplayer game. 
+UDP was used a lot by old multiplayer game where it required a faster connections like FPS. 
 
+TCP was used for more for casual gaming like browser Games.   
+
+read -> http://www.gamasutra.com/view/feature/3227/designing_fastaction_for_the_.php
+
+programming a game using a socket
+
+SERVER 
+-Creates a socket
+-listen for clients 
+-Accept new connection 
+-receive end data 
+-close connection
+
+CLIENT 
+-create a socket 
+-listen for server 
+-accept for connection 
+
+
+Code example 
+
+SERVER Example 
+
+create the socket
+
+mySocket = socket.socket();
+
+bind the socket 
+mySocket.bind(("127.0.0.1", 8222));
+this is the loopback address that all the machines use
+
+listen for clients 
+mySocket.Listen(5); <- how many clients you will accept 
+
+accept the client
+
+client = mySocket.Accept()
+
+data = client[0].recv(4096) <- amount of bytes you are willing to accept 
+
+print(data.decode("utf-8");
 
